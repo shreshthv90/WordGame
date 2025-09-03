@@ -116,10 +116,13 @@ export default function GuestRoomScreen() {
   };
 
   const startGame = () => {
+    console.log('Starting game!');
     const gameLetters = generateGameLetters();
     setLetters(gameLetters);
     setGameStarted(true);
     setTimeRemaining(240); // 4 minutes
+    
+    console.log('Game started with letters:', gameLetters);
     
     // Start countdown
     const timer = setInterval(() => {
