@@ -11,9 +11,15 @@ const BACKEND_URL = Constants.expoConfig?.extra?.backendUrl || process.env.EXPO_
 export default function WelcomeScreen() {
   const handleLogin = async () => {
     try {
-      // Use Emergent OAuth flow
+      console.log('Login button clicked');
+      console.log('BACKEND_URL:', BACKEND_URL);
+      
+      // Use Emergent OAuth flow  
       const authUrl = `https://auth.emergentagent.com/?redirect=${encodeURIComponent(BACKEND_URL + '/profile')}`;
+      console.log('Auth URL:', authUrl);
+      
       const result = await WebBrowser.openBrowserAsync(authUrl);
+      console.log('WebBrowser result:', result);
       
       if (result.type === 'opened') {
         // Browser opened successfully - user will be redirected back
@@ -21,12 +27,19 @@ export default function WelcomeScreen() {
       }
     } catch (error) {
       console.error('Login error:', error);
+      alert('Login failed: ' + error.message);
     }
   };
 
   const handleGuestPlay = () => {
-    // TODO: Implement guest mode
-    router.push('/lobby');
+    try {
+      console.log('Guest play button clicked');
+      // Create a guest session first
+      router.push('/guest-setup');
+    } catch (error) {
+      console.error('Guest play error:', error);
+      alert('Guest play failed: ' + error.message);
+    }
   };
 
   return (
