@@ -10,7 +10,7 @@ from typing import List, Optional, Dict, Any
 import uuid
 from datetime import datetime, timedelta
 import httpx
-from emergentintegrations import EmergentAuth
+# emergentintegrations is used for LLM services, not needed for auth in this case
 import socketio
 import json
 import random
