@@ -111,13 +111,7 @@ export default function GuestRoomScreen() {
         p.id === guestId ? { ...p, ready: true } : p
       ));
       
-      // Check if all players are ready
-      const allPlayersReady = players.every(p => p.ready || p.id === guestId);
-      if (allPlayersReady && players.length >= 2) {
-        setTimeout(() => {
-          startGame();
-        }, 1500);
-      }
+      console.log('Player marked ready');
     }
   };
 
