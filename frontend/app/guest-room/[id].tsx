@@ -32,6 +32,19 @@ export default function GuestRoomScreen() {
     initializeRoom();
   }, [roomId]);
 
+  // Check if all players are ready and start game
+  useEffect(() => {
+    if (players.length >= 2 && !gameStarted) {
+      const allPlayersReady = players.every(p => p.ready);
+      if (allPlayersReady) {
+        console.log('All players ready, starting game in 2 seconds...');
+        setTimeout(() => {
+          startGame();
+        }, 2000);
+      }
+    }
+  }, [players, gameStarted]);
+
   const loadGuestInfo = async () => {
     try {
       const name = await AsyncStorage.getItem('guestName');
