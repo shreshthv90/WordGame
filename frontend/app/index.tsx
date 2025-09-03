@@ -1,5 +1,5 @@
 import React from 'react';
-import { View, Text, StyleSheet, TouchableOpacity, Image, StatusBar } from 'react-native';
+import { View, Text, StyleSheet, TouchableOpacity, StatusBar, Platform, Pressable } from 'react-native';
 import { SafeAreaView } from 'react-native-safe-area-context';
 import { Ionicons } from '@expo/vector-icons';
 import { router } from 'expo-router';
@@ -14,7 +14,14 @@ export default function WelcomeScreen() {
       console.log('Login button clicked');
       console.log('BACKEND_URL:', BACKEND_URL);
       
-      // Use Emergent OAuth flow  
+      // For web, use simple navigation to auth screen first
+      if (Platform.OS === 'web') {
+        console.log('Web platform detected, navigating to auth screen');
+        router.push('/auth');
+        return;
+      }
+      
+      // For native mobile, use WebBrowser
       const authUrl = `https://auth.emergentagent.com/?redirect=${encodeURIComponent(BACKEND_URL + '/profile')}`;
       console.log('Auth URL:', authUrl);
       
@@ -22,7 +29,6 @@ export default function WelcomeScreen() {
       console.log('WebBrowser result:', result);
       
       if (result.type === 'opened') {
-        // Browser opened successfully - user will be redirected back
         router.replace('/auth');
       }
     } catch (error) {
@@ -34,13 +40,15 @@ export default function WelcomeScreen() {
   const handleGuestPlay = () => {
     try {
       console.log('Guest play button clicked');
-      // Create a guest session first
       router.push('/guest-setup');
     } catch (error) {
       console.error('Guest play error:', error);
       alert('Guest play failed: ' + error.message);
     }
   };
+
+  // Use Pressable for better web compatibility
+  const ButtonComponent = Platform.OS === 'web' ? Pressable : TouchableOpacity;
 
   return (
     <SafeAreaView style={styles.container}>
@@ -81,15 +89,29 @@ export default function WelcomeScreen() {
 
         {/* Action buttons */}
         <View style={styles.buttonContainer}>
-          <TouchableOpacity style={styles.primaryButton} onPress={handleLogin}>
+          <ButtonComponent 
+            style={styles.primaryButton} 
+            onPress={handleLogin}
+            {...(Platform.OS === 'web' && {
+              onMouseEnter: () => console.log('Hover login button'),
+              onMouseLeave: () => console.log('Leave login button'),
+            })}
+          >
             <Ionicons name="log-in" size={24} color="#ffffff" />
             <Text style={styles.primaryButtonText}>Sign In with Google</Text>
-          </TouchableOpacity>
+          </ButtonComponent>
           
-          <TouchableOpacity style={styles.secondaryButton} onPress={handleGuestPlay}>
+          <ButtonComponent 
+            style={styles.secondaryButton} 
+            onPress={handleGuestPlay}
+            {...(Platform.OS === 'web' && {
+              onMouseEnter: () => console.log('Hover guest button'),
+              onMouseLeave: () => console.log('Leave guest button'),
+            })}
+          >
             <Ionicons name="play" size={24} color="#4a90e2" />
             <Text style={styles.secondaryButtonText}>Play as Guest</Text>
-          </TouchableOpacity>
+          </ButtonComponent>
         </View>
 
         {/* Footer info */}
@@ -99,6 +121,7 @@ export default function WelcomeScreen() {
       </View>
     </SafeAreaView>
   );
+}
 }
 
 const styles = StyleSheet.create({
