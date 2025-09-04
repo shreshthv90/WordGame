@@ -85,20 +85,21 @@ export default function NikkisWordRushApp() {
     return `${minutes}:${remainingSeconds.toString().padStart(2, '0')}`;
   };
 
-  const triggerSuccessAnimation = (word) => {
+  const triggerSuccessAnimation = (word, playerName, score) => {
     setSuccessWord(word);
+    setGlobalWordData({ playerName, word, score });
     setShowSuccessAnimation(true);
     
     Animated.sequence([
       Animated.timing(successAnimValue, {
         toValue: 1,
-        duration: 300,
+        duration: 200, // Faster animation
         useNativeDriver: true,
       }),
       Animated.timing(successAnimValue, {
         toValue: 0,
-        duration: 300,
-        delay: 1400,
+        duration: 200,
+        delay: 1800, // Shorter display time
         useNativeDriver: true,
       }),
     ]).start(() => {
