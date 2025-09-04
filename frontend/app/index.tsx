@@ -750,26 +750,35 @@ const styles = StyleSheet.create({
   // Header
   header: {
     backgroundColor: '#f97316', // Orange gradient
-    paddingVertical: 20, // Reduced from 32
-    paddingHorizontal: 20, // Reduced from 24
+    paddingVertical: 12, // Further reduced
+    paddingHorizontal: 20,
+    flexDirection: 'row',
     alignItems: 'center',
+    justifyContent: 'space-between',
     marginHorizontal: 16,
-    marginTop: 12, // Reduced from 16
-    borderRadius: 20, // Reduced from 24
+    marginTop: 12,
+    borderRadius: 16,
     shadowColor: '#000',
     shadowOffset: { width: 0, height: 4 },
     shadowOpacity: 0.3,
     shadowRadius: 8,
     elevation: 10,
   },
+  titleSection: {
+    flex: 1,
+  },
+  headerRight: {
+    flexDirection: 'row',
+    alignItems: 'center',
+    gap: 12,
+  },
   logoContainer: {
-    width: 64, // Reduced from 96
-    height: 64, // Reduced from 96
+    width: 40, // Reduced from 64
+    height: 40, // Reduced from 64
     backgroundColor: '#ffffff',
-    borderRadius: 16, // Reduced from 24
+    borderRadius: 12, // Reduced from 16
     justifyContent: 'center',
     alignItems: 'center',
-    marginBottom: 12, // Reduced from 16
     shadowColor: '#000',
     shadowOffset: { width: 0, height: 2 },
     shadowOpacity: 0.25,
@@ -777,16 +786,25 @@ const styles = StyleSheet.create({
     elevation: 8,
   },
   logo: {
-    width: 52, // Reduced from 80
-    height: 52, // Reduced from 80
-    borderRadius: 14, // Reduced from 20
+    width: 32, // Reduced from 52
+    height: 32, // Reduced from 52
+    borderRadius: 10, // Reduced from 14
   },
   title: {
-    fontSize: 24, // Reduced from 32
+    fontSize: 20, // Reduced from 24
     fontWeight: 'bold',
     color: '#ffffff',
-    textAlign: 'center',
-    marginBottom: 6, // Reduced from 8
+  },
+  loginHeaderButton: {
+    backgroundColor: 'rgba(255, 255, 255, 0.2)',
+    paddingHorizontal: 12,
+    paddingVertical: 6,
+    borderRadius: 8,
+  },
+  loginHeaderText: {
+    color: '#ffffff',
+    fontSize: 14,
+    fontWeight: '600',
   },
   subtitle: {
     backgroundColor: 'rgba(255, 255, 255, 0.2)',
