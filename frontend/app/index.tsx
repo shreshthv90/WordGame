@@ -952,6 +952,7 @@ const styles = StyleSheet.create({
     flexDirection: 'row',
     marginHorizontal: 16,
     marginTop: 16,
+    alignItems: 'center',
     gap: 12,
   },
   battleButton: {
@@ -970,6 +971,16 @@ const styles = StyleSheet.create({
     color: '#ffffff',
     fontSize: 16,
     fontWeight: 'bold',
+  },
+  orSeparator: {
+    alignItems: 'center',
+    justifyContent: 'center',
+  },
+  orText: {
+    color: '#6b7280',
+    fontSize: 14,
+    fontWeight: '600',
+    fontStyle: 'italic',
   },
   joinBattleContainer: {
     flex: 1,
