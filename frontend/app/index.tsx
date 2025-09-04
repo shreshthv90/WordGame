@@ -473,15 +473,27 @@ export default function NikkisWordRushApp() {
 
           {/* Header */}
           <View style={styles.header}>
-            <View style={styles.logoContainer}>
-              <Image
-                source={{ uri: 'https://customer-assets.emergentagent.com/job_wordplay-hub-2/artifacts/4qngir0x_nikki%20logo.png' }}
-                style={styles.logo}
-              />
+            <View style={styles.titleSection}>
+              <Text style={styles.title}>Nikki's Word Rush</Text>
             </View>
-            <Text style={styles.title}>Nikki's Word Rush</Text>
-            <View style={styles.subtitle}>
-              <Text style={styles.subtitleText}>Competitive Word Gaming</Text>
+            
+            <View style={styles.headerRight}>
+              {currentUser ? (
+                <TouchableOpacity onPress={() => setGameState('profile')} style={styles.profileButton}>
+                  <Text style={styles.profileButtonText}>Profile</Text>
+                </TouchableOpacity>
+              ) : (
+                <TouchableOpacity onPress={handleLogin} style={styles.loginHeaderButton}>
+                  <Text style={styles.loginHeaderText}>Login</Text>
+                </TouchableOpacity>
+              )}
+              
+              <View style={styles.logoContainer}>
+                <Image
+                  source={{ uri: 'https://customer-assets.emergentagent.com/job_wordplay-hub-2/artifacts/4qngir0x_nikki%20logo.png' }}
+                  style={styles.logo}
+                />
+              </View>
             </View>
           </View>
 
