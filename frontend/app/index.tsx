@@ -858,6 +858,31 @@ export default function NikkisWordRushApp() {
             <TouchableOpacity 
               style={styles.startGameButton}
               onPress={() => {
+                // Start game with mock data
+                setGameStarted(true);
+                setGameState('playing');
+                setTimeRemaining(gameTimerMinutes * 60);
+                
+                // Generate mock letters (like your original game)
+                const vowels = 'AEIOU';
+                const consonants = 'BCDFGHJKLMNPQRSTVWXYZ';
+                const mockLetters = [
+                  ...vowels.split('').sort(() => 0.5 - Math.random()).slice(0, 3),
+                  ...consonants.split('').sort(() => 0.5 - Math.random()).slice(0, 6)
+                ].sort(() => 0.5 - Math.random());
+                
+                setLettersOnTable(mockLetters);
+                setPlayerScore(0);
+                setSubmittedWords([]);
+                
+                // Update player scores for testing
+                setPlayers(prev => prev.map(p => ({
+                  ...p,
+                  score: p.name === playerName ? 0 : Math.floor(Math.random() * 50)
+                })));
+                
+                addMessage('Battle started! Find words using the letters!');
+                
                 if (wsRef.current && wsRef.current.readyState === WebSocket.OPEN) {
                   wsRef.current.send(JSON.stringify({
                     type: 'start_game'
