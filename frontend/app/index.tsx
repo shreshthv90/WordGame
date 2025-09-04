@@ -1054,6 +1054,7 @@ export default function NikkisWordRushApp() {
           <View style={styles.gameTimer}>
             <Ionicons name="timer" size={20} color="#ffffff" />
             <Text style={styles.timerText}>{formatTime(timeRemaining)}</Text>
+            <Text style={styles.wordLengthDisplay}>({gameWordLength} letters)</Text>
           </View>
           
           <View style={styles.gameScore}>
@@ -1061,27 +1062,29 @@ export default function NikkisWordRushApp() {
           </View>
         </View>
 
-        {/* Letters Grid */}
+        {/* Letters Grid - 5 per row, up to 4 rows */}
         <View style={styles.lettersSection}>
-          <Text style={styles.lettersSectionTitle}>Available Letters</Text>
+          <Text style={styles.lettersSectionTitle}>
+            Available Letters ({lettersOnTable.length})
+          </Text>
           <View style={styles.lettersGrid}>
-            {lettersOnTable.map((letter, index) => {
-              const isSelected = selectedLetters.some(sel => sel.id === `letter-${index}`);
+            {lettersOnTable.map((letterData, index) => {
+              const isSelected = selectedLetters.some(sel => sel.id === letterData.id);
               return (
                 <TouchableOpacity
-                  key={`letter-${index}`}
+                  key={letterData.id}
                   style={[
                     styles.letterTile,
                     isSelected && styles.letterTileSelected
                   ]}
-                  onPress={() => selectLetter(`letter-${index}`, letter)}
+                  onPress={() => selectLetter(letterData.id, letterData.letter)}
                   disabled={!gameStarted}
                 >
                   <Text style={[
                     styles.letterTileText,
                     isSelected && styles.letterTileTextSelected
                   ]}>
-                    {letter}
+                    {letterData.letter}
                   </Text>
                 </TouchableOpacity>
               );
