@@ -906,19 +906,199 @@ export default function NikkisWordRushApp() {
     );
   }
 
-  // PLAYING SCREEN (placeholder)
+  // PLAYING SCREEN
   if (gameState === 'playing') {
     return (
       <SafeAreaView style={styles.container}>
-        <View style={styles.centerContent}>
-          <Text style={styles.comingSoonText}>Playing Screen Coming Next...</Text>
+        <StatusBar style="light" backgroundColor="#3b82f6" />
+        
+        {/* Success Animation Overlay */}
+        {showSuccessAnimation && (
+          <Animated.View style={[
+            styles.successOverlay,
+            {
+              opacity: successAnimValue,
+              transform: [
+                {
+                  scale: successAnimValue.interpolate({
+                    inputRange: [0, 1],
+                    outputRange: [0.5, 1],
+                  }),
+                },
+              ],
+            },
+          ]}>
+            <View style={styles.successCard}>
+              <Image
+                source={{ uri: 'https://customer-assets.emergentagent.com/job_wordplay-hub-2/artifacts/4qngir0x_nikki%20logo.png' }}
+                style={styles.successLogo}
+              />
+              <Text style={styles.successEmoji}>👍</Text>
+              <Text style={styles.successText}>{successWord}!</Text>
+            </View>
+          </Animated.View>
+        )}
+
+        {/* Global Word Celebration */}
+        {showGlobalWordCelebration && (
+          <Animated.View style={[
+            styles.globalCelebrationOverlay,
+            {
+              opacity: globalAnimValue,
+              transform: [
+                {
+                  translateY: globalAnimValue.interpolate({
+                    inputRange: [0, 1],
+                    outputRange: [-50, 0],
+                  }),
+                },
+              ],
+            },
+          ]}>
+            <View style={styles.globalCelebrationCard}>
+              <Image
+                source={{ uri: 'https://customer-assets.emergentagent.com/job_wordplay-hub-2/artifacts/4qngir0x_nikki%20logo.png' }}
+                style={styles.globalLogo}
+              />
+              <View>
+                <Text style={styles.globalPlayerName}>{globalWordData.playerName}</Text>
+                <Text style={styles.globalWordInfo}>{globalWordData.word} +{globalWordData.score}pts</Text>
+              </View>
+            </View>
+          </Animated.View>
+        )}
+
+        {/* Game Header */}
+        <View style={styles.gameHeader}>
+          <TouchableOpacity onPress={() => setGameState('lobby')} style={styles.gameBackButton}>
+            <Ionicons name="arrow-back" size={20} color="#ffffff" />
+          </TouchableOpacity>
+          
+          <View style={styles.gameTimer}>
+            <Ionicons name="timer" size={20} color="#ffffff" />
+            <Text style={styles.timerText}>{formatTime(timeRemaining)}</Text>
+          </View>
+          
+          <View style={styles.gameScore}>
+            <Text style={styles.scoreText}>{playerScore} pts</Text>
+          </View>
+        </View>
+
+        {/* Letters Grid */}
+        <View style={styles.lettersSection}>
+          <Text style={styles.lettersSectionTitle}>Available Letters</Text>
+          <View style={styles.lettersGrid}>
+            {lettersOnTable.map((letter, index) => {
+              const isSelected = selectedLetters.some(sel => sel.id === `letter-${index}`);
+              return (
+                <TouchableOpacity
+                  key={`letter-${index}`}
+                  style={[
+                    styles.letterTile,
+                    isSelected && styles.letterTileSelected
+                  ]}
+                  onPress={() => selectLetter(`letter-${index}`, letter)}
+                  disabled={!gameStarted}
+                >
+                  <Text style={[
+                    styles.letterTileText,
+                    isSelected && styles.letterTileTextSelected
+                  ]}>
+                    {letter}
+                  </Text>
+                </TouchableOpacity>
+              );
+            })}
+          </View>
+        </View>
+
+        {/* Current Word Display */}
+        <View style={styles.currentWordSection}>
+          <Text style={styles.currentWordLabel}>Current Word:</Text>
+          <View style={styles.currentWordDisplay}>
+            <View style={styles.currentWordContainer}>
+              <Text style={styles.currentWordText}>
+                {currentWord || 'Select letters to form words...'}
+              </Text>
+            </View>
+            <TouchableOpacity 
+              style={styles.clearWordButton}
+              onPress={clearSelection}
+            >
+              <Ionicons name="backspace" size={20} color="#ff4444" />
+            </TouchableOpacity>
+          </View>
+
+          {/* Word Requirements */}
+          <Text style={styles.wordRequirement}>
+            Must be exactly {gameWordLength} letters long
+          </Text>
+
+          {/* Submit Button */}
           <TouchableOpacity 
-            onPress={() => setGameState('lobby')}
-            style={styles.backButton}
+            style={[
+              styles.submitWordButton,
+              (currentWord.length !== gameWordLength || !gameStarted) && styles.submitWordButtonDisabled
+            ]}
+            onPress={submitWord}
+            disabled={currentWord.length !== gameWordLength || !gameStarted}
           >
-            <Text style={styles.backButtonText}>← Back to Lobby</Text>
+            <Ionicons name="send" size={20} color="#ffffff" />
+            <Text style={styles.submitWordButtonText}>Submit Word</Text>
           </TouchableOpacity>
         </View>
+
+        {/* Live Scores */}
+        <View style={styles.liveScoresSection}>
+          <Text style={styles.liveScoresTitle}>Live Scores</Text>
+          <ScrollView 
+            horizontal 
+            showsHorizontalScrollIndicator={false}
+            style={styles.scoresScrollView}
+          >
+            {players
+              .sort((a, b) => (b.score || 0) - (a.score || 0))
+              .map((player, index) => (
+                <View 
+                  key={player.id}
+                  style={[
+                    styles.playerScoreCard,
+                    player.name === playerName && styles.currentPlayerScoreCard
+                  ]}
+                >
+                  <View style={styles.playerScoreRank}>
+                    <Text style={styles.rankNumber}>#{index + 1}</Text>
+                  </View>
+                  <Text style={styles.playerScoreName}>
+                    {player.name}
+                    {player.name === playerName && ' (You)'}
+                  </Text>
+                  <Text style={styles.playerScorePoints}>{player.score || 0} pts</Text>
+                </View>
+              ))}
+          </ScrollView>
+        </View>
+
+        {/* Messages Feed */}
+        {messages.length > 0 && (
+          <View style={styles.gameMessagesContainer}>
+            <ScrollView 
+              style={styles.gameMessagesList} 
+              showsVerticalScrollIndicator={false}
+              ref={ref => {
+                if (ref) {
+                  ref.scrollToEnd({ animated: true });
+                }
+              }}
+            >
+              {messages.slice(-4).map((message, index) => (
+                <Text key={message.timestamp} style={styles.gameMessageText}>
+                  {message.text}
+                </Text>
+              ))}
+            </ScrollView>
+          </View>
+        )}
       </SafeAreaView>
     );
   }
