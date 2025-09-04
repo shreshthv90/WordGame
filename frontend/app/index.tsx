@@ -359,7 +359,8 @@ export default function NikkisWordRushApp() {
       ]);
       setConnectionStatus('connected');
       setGameState('lobby');
-      addMessage(`Room created! Word length: ${selectedWordLength} letters, Timer: ${selectedTimerMinutes} minutes`);
+      addMessage(`Room created! Share code ${mockRoomCode} with friends to join.`);
+      addMessage(`Word length: ${selectedWordLength} letters, Timer: ${selectedTimerMinutes} minutes`);
     }
   };
 
