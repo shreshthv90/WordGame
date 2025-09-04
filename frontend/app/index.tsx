@@ -653,24 +653,212 @@ export default function NikkisWordRushApp() {
     );
   }
 
-  // For other game states, we'll continue in the next parts...
-  return (
-    <SafeAreaView style={styles.container}>
-      <View style={styles.centerContent}>
-        <Text style={styles.comingSoonText}>
-          {gameState === 'lobby' && 'Lobby Screen Coming Next...'}
-          {gameState === 'playing' && 'Playing Screen Coming Next...'}
-          {gameState === 'profile' && 'Profile Screen Coming Next...'}
-        </Text>
-        <TouchableOpacity 
-          onPress={() => setGameState('menu')}
-          style={styles.backButton}
-        >
-          <Text style={styles.backButtonText}>← Back to Menu</Text>
-        </TouchableOpacity>
-      </View>
-    </SafeAreaView>
-  );
+  // LOBBY SCREEN
+  if (gameState === 'lobby') {
+    return (
+      <SafeAreaView style={styles.container}>
+        <StatusBar style="light" backgroundColor="#3b82f6" />
+        
+        {/* Success Animation Overlay */}
+        {showSuccessAnimation && (
+          <Animated.View style={[
+            styles.successOverlay,
+            {
+              opacity: successAnimValue,
+              transform: [
+                {
+                  scale: successAnimValue.interpolate({
+                    inputRange: [0, 1],
+                    outputRange: [0.5, 1],
+                  }),
+                },
+              ],
+            },
+          ]}>
+            <View style={styles.successCard}>
+              <Image
+                source={{ uri: 'https://customer-assets.emergentagent.com/job_wordplay-hub-2/artifacts/4qngir0x_nikki%20logo.png' }}
+                style={styles.successLogo}
+              />
+              <Text style={styles.successEmoji}>👍</Text>
+              <Text style={styles.successText}>{successWord}!</Text>
+            </View>
+          </Animated.View>
+        )}
+
+        {/* Header */}
+        <View style={styles.lobbyHeader}>
+          <TouchableOpacity onPress={() => setGameState('menu')} style={styles.backButton}>
+            <Ionicons name="arrow-back" size={24} color="#ffffff" />
+          </TouchableOpacity>
+          
+          <View style={styles.roomInfo}>
+            <Text style={styles.roomCodeTitle}>Room Code</Text>
+            <Text style={styles.roomCodeText}>{roomCode}</Text>
+          </View>
+          
+          <View style={styles.connectionIndicator}>
+            <View style={[
+              styles.connectionDot, 
+              connectionStatus === 'connected' && styles.connectionDotConnected
+            ]} />
+            <Text style={styles.connectionText}>
+              {connectionStatus === 'connected' ? 'Live' : 'Connecting...'}
+            </Text>
+          </View>
+        </View>
+
+        {/* Game Settings Display */}
+        <View style={styles.gameSettingsDisplay}>
+          <View style={styles.settingDisplay}>
+            <Text style={styles.settingDisplayLabel}>Word Length:</Text>
+            <View style={styles.settingDisplayBadge}>
+              <Text style={styles.settingDisplayValue}>{gameWordLength} letters</Text>
+            </View>
+          </View>
+          
+          <View style={styles.settingDisplay}>
+            <Text style={styles.settingDisplayLabel}>Timer:</Text>
+            <View style={styles.settingDisplayBadge}>
+              <Text style={styles.settingDisplayValue}>{gameTimerMinutes} minutes</Text>
+            </View>
+          </View>
+        </View>
+
+        {/* Players List */}
+        <View style={styles.playersSection}>
+          <Text style={styles.playersSectionTitle}>
+            Players ({players.length}/8)
+          </Text>
+          
+          <ScrollView style={styles.playersList} showsVerticalScrollIndicator={false}>
+            {players.map((player, index) => (
+              <View key={player.id || index} style={styles.playerItem}>
+                <View style={styles.playerLeft}>
+                  <View style={styles.playerAvatar}>
+                    {player.picture ? (
+                      <Image source={{ uri: player.picture }} style={styles.playerAvatarImage} />
+                    ) : (
+                      <Text style={styles.playerAvatarText}>
+                        {player.name ? player.name.charAt(0).toUpperCase() : '?'}
+                      </Text>
+                    )}
+                  </View>
+                  
+                  <View style={styles.playerDetails}>
+                    <Text style={styles.playerName}>
+                      {player.name}
+                      {player.name === playerName && ' (You)'}
+                    </Text>
+                    {player.elo_rating && (
+                      <Text style={styles.playerElo}>ELO: {player.elo_rating}</Text>
+                    )}
+                  </View>
+                </View>
+                
+                <View style={styles.playerRight}>
+                  <View style={[
+                    styles.readyStatus,
+                    player.ready && styles.readyStatusReady
+                  ]}>
+                    <Text style={[
+                      styles.readyText,
+                      player.ready && styles.readyTextReady
+                    ]}>
+                      {player.ready ? 'READY' : 'WAITING'}
+                    </Text>
+                  </View>
+                </View>
+              </View>
+            ))}
+            
+            {/* Empty slots */}
+            {Array.from({ length: 8 - players.length }).map((_, index) => (
+              <View key={`empty-${index}`} style={styles.emptySlot}>
+                <View style={styles.emptySlotDots}>
+                  <View style={styles.emptyDot} />
+                  <View style={styles.emptyDot} />
+                  <View style={styles.emptyDot} />
+                </View>
+                <Text style={styles.emptySlotText}>Waiting for player...</Text>
+              </View>
+            ))}
+          </ScrollView>
+        </View>
+
+        {/* Bottom Actions */}
+        <View style={styles.lobbyActions}>
+          {/* Ready Button */}
+          {!players.find(p => p.name === playerName)?.ready && (
+            <TouchableOpacity 
+              style={styles.readyButton}
+              onPress={() => {
+                // Mark ready logic
+                if (wsRef.current && wsRef.current.readyState === WebSocket.OPEN) {
+                  wsRef.current.send(JSON.stringify({
+                    type: 'player_ready',
+                    player_name: playerName
+                  }));
+                }
+              }}
+            >
+              <Ionicons name="checkmark-circle" size={24} color="#ffffff" />
+              <Text style={styles.readyButtonText}>I'm Ready!</Text>
+            </TouchableOpacity>
+          )}
+          
+          {/* Start Game Button (for room creator) */}
+          {players.find(p => p.name === playerName)?.ready && players.every(p => p.ready) && players.length >= 2 && (
+            <TouchableOpacity 
+              style={styles.startGameButton}
+              onPress={() => {
+                if (wsRef.current && wsRef.current.readyState === WebSocket.OPEN) {
+                  wsRef.current.send(JSON.stringify({
+                    type: 'start_game'
+                  }));
+                }
+              }}
+            >
+              <Ionicons name="play" size={24} color="#ffffff" />
+              <Text style={styles.startGameButtonText}>Start Battle!</Text>
+            </TouchableOpacity>
+          )}
+          
+          {/* Invite Friends */}
+          <TouchableOpacity 
+            style={styles.inviteButton}
+            onPress={() => {
+              // Copy room code or share
+              Alert.alert(
+                'Invite Friends',
+                `Share this room code: ${roomCode}`,
+                [
+                  { text: 'Copy Code', onPress: () => {} },
+                  { text: 'OK', style: 'cancel' }
+                ]
+              );
+            }}
+          >
+            <Ionicons name="share" size={20} color="#4a90e2" />
+            <Text style={styles.inviteButtonText}>Invite Friends</Text>
+          </TouchableOpacity>
+        </View>
+
+        {/* Messages */}
+        {messages.length > 0 && (
+          <View style={styles.messagesContainer}>
+            <ScrollView style={styles.messagesList} showsVerticalScrollIndicator={false}>
+              {messages.slice(-3).map((message, index) => (
+                <Text key={message.timestamp} style={styles.messageText}>
+                  {message.text}
+                </Text>
+              ))}
+            </ScrollView>
+          </View>
+        )}
+      </SafeAreaView>
+    );
+  }
 }
 
 // Styles
