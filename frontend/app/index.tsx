@@ -586,6 +586,10 @@ export default function NikkisWordRushApp() {
               <Text style={styles.battleButtonText}>🎮 Start New Battle</Text>
             </TouchableOpacity>
 
+            <View style={styles.orSeparator}>
+              <Text style={styles.orText}>or</Text>
+            </View>
+
             <View style={styles.joinBattleContainer}>
               <TextInput
                 placeholder="CODE"
