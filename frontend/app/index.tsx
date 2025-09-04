@@ -905,6 +905,55 @@ export default function NikkisWordRushApp() {
       </SafeAreaView>
     );
   }
+
+  // PLAYING SCREEN (placeholder)
+  if (gameState === 'playing') {
+    return (
+      <SafeAreaView style={styles.container}>
+        <View style={styles.centerContent}>
+          <Text style={styles.comingSoonText}>Playing Screen Coming Next...</Text>
+          <TouchableOpacity 
+            onPress={() => setGameState('lobby')}
+            style={styles.backButton}
+          >
+            <Text style={styles.backButtonText}>← Back to Lobby</Text>
+          </TouchableOpacity>
+        </View>
+      </SafeAreaView>
+    );
+  }
+
+  // PROFILE SCREEN (placeholder)  
+  if (gameState === 'profile') {
+    return (
+      <SafeAreaView style={styles.container}>
+        <View style={styles.centerContent}>
+          <Text style={styles.comingSoonText}>Profile Screen Coming Next...</Text>
+          <TouchableOpacity 
+            onPress={() => setGameState('menu')}
+            style={styles.backButton}
+          >
+            <Text style={styles.backButtonText}>← Back to Menu</Text>
+          </TouchableOpacity>
+        </View>
+      </SafeAreaView>
+    );
+  }
+
+  // Default fallback
+  return (
+    <SafeAreaView style={styles.container}>
+      <View style={styles.centerContent}>
+        <Text style={styles.comingSoonText}>Unknown State</Text>
+        <TouchableOpacity 
+          onPress={() => setGameState('menu')}
+          style={styles.backButton}
+        >
+          <Text style={styles.backButtonText}>← Back to Menu</Text>
+        </TouchableOpacity>
+      </View>
+    </SafeAreaView>
+  );
 }
 
 // Styles
