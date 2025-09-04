@@ -53,6 +53,8 @@ export default function NikkisWordRushApp() {
   const [lettersOnTable, setLettersOnTable] = useState([]);
   const [selectedLetters, setSelectedLetters] = useState([]);
   const [currentWord, setCurrentWord] = useState('');
+  const [submittedWords, setSubmittedWords] = useState([]);
+  const [playerScore, setPlayerScore] = useState(0);
   const [messages, setMessages] = useState([]);
   const [gameStarted, setGameStarted] = useState(false);
   const [connectionStatus, setConnectionStatus] = useState('disconnected');
