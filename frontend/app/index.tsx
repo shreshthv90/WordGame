@@ -347,7 +347,7 @@ export default function NikkisWordRushApp() {
       setGameWordLength(selectedWordLength);
       setGameTimerMinutes(selectedTimerMinutes);
       
-      // Add mock players with bot ready
+      // Add only the current player to the room
       setPlayers([
         {
           id: '1',
@@ -355,21 +355,9 @@ export default function NikkisWordRushApp() {
           picture: null,
           elo_rating: 1200,
           ready: false
-        },
-        {
-          id: '2', 
-          name: 'WordMaster',
-          picture: null,
-          elo_rating: 1450,
-          ready: true // Bot is automatically ready
         }
       ]);
       setConnectionStatus('connected');
-      
-      // Auto-mark bot ready after a delay
-      setTimeout(() => {
-        addMessage('WordMaster joined and is ready to battle!');
-      }, 1500);
       setGameState('lobby');
       addMessage(`Room created! Word length: ${selectedWordLength} letters, Timer: ${selectedTimerMinutes} minutes`);
     }
