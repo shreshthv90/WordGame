@@ -320,7 +320,7 @@ export default function NikkisWordRushApp() {
       setGameWordLength(selectedWordLength);
       setGameTimerMinutes(selectedTimerMinutes);
       
-      // Add some mock players for testing
+      // Add only the current player to the room
       setPlayers([
         {
           id: '1',
@@ -328,16 +328,11 @@ export default function NikkisWordRushApp() {
           picture: null,
           elo_rating: 1200,
           ready: false
-        },
-        {
-          id: '2', 
-          name: 'WordMaster',
-          picture: null,
-          elo_rating: 1450,
-          ready: false
         }
       ]);
       setConnectionStatus('connected');
+      
+      addMessage(`Room created! Share code ${data.room_code || mockRoomCode} with friends to join.`);
       
       setGameState('lobby');
       
