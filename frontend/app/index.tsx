@@ -1097,29 +1097,34 @@ export default function NikkisWordRushApp() {
           </View>
         </View>
 
-        {/* Letters Grid - 5 per row, up to 4 rows */}
+        {/* Letters Grid - Fixed 5x4 layout */}
         <View style={styles.lettersSection}>
           <Text style={styles.lettersSectionTitle}>
-            Available Letters ({lettersOnTable.length})
+            Available Letters ({lettersOnTable.length}/20)
           </Text>
           <View style={styles.lettersGrid}>
-            {lettersOnTable.map((letterData, index) => {
-              const isSelected = selectedLetters.some(sel => sel.id === letterData.id);
+            {/* Render 20 slots (5x4) - empty or with letters */}
+            {Array.from({ length: 20 }, (_, index) => {
+              const letterData = lettersOnTable[index];
+              const isSelected = letterData && selectedLetters.some(sel => sel.id === letterData.id);
+              
               return (
                 <TouchableOpacity
-                  key={letterData.id}
+                  key={`slot-${index}`}
                   style={[
                     styles.letterTile,
+                    !letterData && styles.letterTileEmpty,
                     isSelected && styles.letterTileSelected
                   ]}
-                  onPress={() => selectLetter(letterData.id, letterData.letter)}
-                  disabled={!gameStarted}
+                  onPress={() => letterData && selectLetter(letterData.id, letterData.letter)}
+                  disabled={!gameStarted || !letterData}
                 >
                   <Text style={[
                     styles.letterTileText,
+                    !letterData && styles.letterTileTextEmpty,
                     isSelected && styles.letterTileTextSelected
                   ]}>
-                    {letterData.letter}
+                    {letterData ? letterData.letter : ''}
                   </Text>
                 </TouchableOpacity>
               );
