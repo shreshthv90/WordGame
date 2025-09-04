@@ -65,6 +65,10 @@ export default function NikkisWordRushApp() {
   const wsRef = useRef(null);
   const successAnimValue = useRef(new Animated.Value(0)).current;
   const globalAnimValue = useRef(new Animated.Value(0)).current;
+  const winnerAnimValue = useRef(new Animated.Value(0)).current;
+  const confettiAnimValues = useRef(
+    Array.from({ length: 12 }, () => new Animated.Value(0))
+  ).current;
 
   // Scrabble letter scores for rules display
   const letterScores = {
