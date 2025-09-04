@@ -938,7 +938,7 @@ const styles = StyleSheet.create({
   userSection: {
     backgroundColor: 'rgba(147, 51, 234, 0.1)',
     marginHorizontal: 16,
-    marginTop: 24,
+    marginTop: 16, // Reduced from 24
     borderRadius: 16,
     padding: 16,
     borderWidth: 2,
