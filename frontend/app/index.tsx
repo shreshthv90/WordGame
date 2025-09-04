@@ -574,67 +574,35 @@ export default function NikkisWordRushApp() {
             </View>
           </View>
 
-          {/* Authentication Section */}
-          {currentUser ? (
-            <View style={styles.userSection}>
-              <View style={styles.userInfo}>
-                <View style={styles.userAvatar}>
-                  {currentUser.picture ? (
-                    <Image source={{ uri: currentUser.picture }} style={styles.avatarImage} />
-                  ) : (
-                    <Text style={styles.avatarEmoji}>⚔️</Text>
-                  )}
-                </View>
-                <View>
-                  <Text style={styles.userName}>{currentUser.name}</Text>
-                  <Text style={styles.userElo}>ELO: {currentUser.elo_rating}</Text>
-                </View>
-              </View>
+          {/* Authentication Section - Removed (now in header) */}
+
+          {/* Battle Actions - Single Row */}
+          <View style={styles.battleSection}>
+            <TouchableOpacity
+              onPress={createRoom}
+              disabled={!playerName}
+              style={[styles.battleButton, !playerName && styles.buttonDisabled]}
+            >
+              <Text style={styles.battleButtonText}>🎮 Start New Battle</Text>
+            </TouchableOpacity>
+
+            <View style={styles.joinBattleContainer}>
+              <TextInput
+                placeholder="CODE"
+                placeholderTextColor="#6b7280"
+                value={roomCode}
+                onChangeText={(text) => setRoomCode(text.toUpperCase())}
+                style={styles.battleCodeInput}
+                maxLength={6}
+              />
               <TouchableOpacity
-                onPress={() => setGameState('profile')}
-                style={styles.profileButton}
+                onPress={joinRoom}
+                disabled={!playerName || !roomCode}
+                style={[styles.joinBattleButton, (!playerName || !roomCode) && styles.buttonDisabled]}
               >
-                <Text style={styles.profileButtonText}>View Profile</Text>
+                <Text style={styles.joinBattleText}>⚔️ Join</Text>
               </TouchableOpacity>
             </View>
-          ) : (
-            <TouchableOpacity onPress={handleLogin} style={styles.loginButton}>
-              <Text style={styles.loginButtonText}>🏆 Login for ELO Ranking</Text>
-            </TouchableOpacity>
-          )}
-
-          {/* Action Buttons */}
-          <TouchableOpacity
-            onPress={createRoom}
-            disabled={!playerName}
-            style={[styles.primaryButton, !playerName && styles.buttonDisabled]}
-          >
-            <Text style={styles.primaryButtonText}>🎮 Start New Battle</Text>
-          </TouchableOpacity>
-
-          {/* Separator */}
-          <View style={styles.separator}>
-            <View style={styles.separatorLine} />
-            <Text style={styles.separatorText}>Or Join Battle</Text>
-            <View style={styles.separatorLine} />
-          </View>
-
-          {/* Join Room */}
-          <View style={styles.joinSection}>
-            <TextInput
-              placeholder="BATTLE CODE"
-              placeholderTextColor="#6b7280"
-              value={roomCode}
-              onChangeText={(text) => setRoomCode(text.toUpperCase())}
-              style={styles.roomCodeInput}
-            />
-            <TouchableOpacity
-              onPress={joinRoom}
-              disabled={!playerName || !roomCode}
-              style={[styles.joinButton, (!playerName || !roomCode) && styles.buttonDisabled]}
-            >
-              <Text style={styles.joinButtonText}>⚔️ Join Battle</Text>
-            </TouchableOpacity>
           </View>
 
           {/* Rules Section */}
