@@ -1967,13 +1967,22 @@ const styles = StyleSheet.create({
     backgroundColor: '#f97316',
     transform: [{ scale: 0.95 }],
   },
+  letterTileEmpty: {
+    backgroundColor: 'rgba(74, 144, 226, 0.2)',
+    borderWidth: 2,
+    borderColor: '#dbeafe',
+    borderStyle: 'dashed',
+  },
   letterTileText: {
     color: '#ffffff',
-    fontSize: 24,
+    fontSize: 20,
     fontWeight: 'bold',
   },
   letterTileTextSelected: {
     color: '#ffffff',
+  },
+  letterTileTextEmpty: {
+    color: 'transparent',
   },
   currentWordSection: {
     marginHorizontal: 16,
