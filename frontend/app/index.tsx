@@ -777,10 +777,10 @@ const styles = StyleSheet.create({
     gap: 12,
   },
   logoContainer: {
-    width: 40, // Reduced from 64
-    height: 40, // Reduced from 64
+    width: 48, // Increased from 40 (20% bigger)
+    height: 48, // Increased from 40 (20% bigger)
     backgroundColor: '#ffffff',
-    borderRadius: 12, // Reduced from 16
+    borderRadius: 12,
     justifyContent: 'center',
     alignItems: 'center',
     shadowColor: '#000',
@@ -790,9 +790,9 @@ const styles = StyleSheet.create({
     elevation: 8,
   },
   logo: {
-    width: 32, // Reduced from 52
-    height: 32, // Reduced from 52
-    borderRadius: 10, // Reduced from 14
+    width: 38, // Increased from 32 (20% bigger)
+    height: 38, // Increased from 32 (20% bigger) 
+    borderRadius: 12, // Slightly increased from 10
   },
   title: {
     fontSize: 20, // Reduced from 24
