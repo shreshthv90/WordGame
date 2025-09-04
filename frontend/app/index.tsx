@@ -418,7 +418,59 @@ export default function NikkisWordRushApp() {
   };
 
   const submitWord = () => {
-    if (wsRef.current && wsRef.current.readyState === WebSocket.OPEN && currentWord.length === gameWordLength) {
+    if (currentWord.length !== gameWordLength || !gameStarted) {
+      return;
+    }
+    
+    // Check if word already used
+    if (submittedWords.includes(currentWord)) {
+      Alert.alert('Word Already Used', `You already submitted "${currentWord}"`);
+      return;
+    }
+    
+    // Calculate score (like your original Scrabble-style scoring)
+    const letterScores = {
+      'A': 1, 'E': 1, 'I': 1, 'O': 1, 'U': 1, 'L': 1, 'N': 1, 'S': 1, 'T': 1, 'R': 1,
+      'D': 2, 'G': 2,
+      'B': 3, 'C': 3, 'M': 3, 'P': 3,
+      'F': 4, 'H': 4, 'V': 4, 'W': 4, 'Y': 4,
+      'K': 5,
+      'J': 8, 'X': 8,
+      'Q': 10, 'Z': 10
+    };
+    
+    let wordScore = 0;
+    for (let letter of currentWord) {
+      wordScore += letterScores[letter] || 1;
+    }
+    
+    // Length bonus (like your original)
+    if (currentWord.length === 6) wordScore *= 2;
+    else if (currentWord.length === 5) wordScore = Math.floor(wordScore * 1.5);
+    
+    // Update local state
+    setSubmittedWords(prev => [...prev, currentWord]);
+    setPlayerScore(prev => prev + wordScore);
+    
+    // Update player in players list
+    setPlayers(prev => prev.map(p => 
+      p.name === playerName 
+        ? { ...p, score: (p.score || 0) + wordScore }
+        : p
+    ));
+    
+    // Trigger success animation
+    triggerSuccessAnimation(currentWord);
+    
+    // Clear selection
+    setSelectedLetters([]);
+    setCurrentWord('');
+    
+    // Add message
+    addMessage(`You scored ${wordScore} points with "${currentWord}"!`);
+    
+    // Send to server if connected
+    if (wsRef.current && wsRef.current.readyState === WebSocket.OPEN) {
       wsRef.current.send(JSON.stringify({
         type: 'submit_word',
         word: currentWord,
