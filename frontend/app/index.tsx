@@ -823,12 +823,12 @@ const styles = StyleSheet.create({
   // Sections
   section: {
     marginHorizontal: 16,
-    marginTop: 24,
+    marginTop: 16, // Reduced from 24
   },
   sectionHeader: {
     flexDirection: 'row',
     alignItems: 'center',
-    marginBottom: 12,
+    marginBottom: 8, // Reduced from 12
   },
   sectionDot: {
     width: 12,
