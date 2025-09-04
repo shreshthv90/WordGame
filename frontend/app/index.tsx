@@ -519,19 +519,19 @@ export default function NikkisWordRushApp() {
                   {
                     scale: successAnimValue.interpolate({
                       inputRange: [0, 1],
-                      outputRange: [0.5, 1],
+                      outputRange: [0.8, 1],
                     }),
                   },
                 ],
               },
             ]}>
               <View style={styles.successCard}>
-                <Image
-                  source={{ uri: 'https://customer-assets.emergentagent.com/job_wordplay-hub-2/artifacts/4qngir0x_nikki%20logo.png' }}
-                  style={styles.successLogo}
-                />
+                <View style={styles.successContent}>
+                  <Text style={styles.successPlayerName}>{globalWordData.playerName}</Text>
+                  <Text style={styles.successWordText}>{globalWordData.word}</Text>
+                  <Text style={styles.successPoints}>+{globalWordData.score}pts</Text>
+                </View>
                 <Text style={styles.successEmoji}>👍</Text>
-                <Text style={styles.successText}>{successWord}!</Text>
               </View>
             </Animated.View>
           )}
