@@ -1890,6 +1890,11 @@ const styles = StyleSheet.create({
     fontSize: 18,
     fontWeight: 'bold',
   },
+  wordLengthDisplay: {
+    color: 'rgba(255, 255, 255, 0.8)',
+    fontSize: 12,
+    fontWeight: '600',
+  },
   gameScore: {
     alignItems: 'center',
   },
@@ -1912,12 +1917,12 @@ const styles = StyleSheet.create({
   lettersGrid: {
     flexDirection: 'row',
     flexWrap: 'wrap',
-    justifyContent: 'center',
-    gap: 8,
+    justifyContent: 'flex-start',
+    gap: 6,
   },
   letterTile: {
-    width: 60,
-    height: 60,
+    width: '18%', // 5 per row (18% x 5 + gaps = ~100%)
+    aspectRatio: 1,
     backgroundColor: '#4a90e2',
     borderRadius: 12,
     justifyContent: 'center',
@@ -1927,6 +1932,7 @@ const styles = StyleSheet.create({
     shadowOpacity: 0.25,
     shadowRadius: 4,
     elevation: 6,
+    marginBottom: 6,
   },
   letterTileSelected: {
     backgroundColor: '#f97316',
