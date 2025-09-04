@@ -910,7 +910,7 @@ const styles = StyleSheet.create({
     flex: 1,
     backgroundColor: '#ffffff',
     borderWidth: 2,
-    borderColor: '#bfdbfe',
+    borderColor: '#fed7aa', // Changed from blue to orange
     paddingVertical: 12,
     borderRadius: 12,
     alignItems: 'center',
@@ -921,8 +921,8 @@ const styles = StyleSheet.create({
     elevation: 4,
   },
   timerButtonSelected: {
-    backgroundColor: '#3b82f6',
-    borderColor: '#3b82f6',
+    backgroundColor: '#f97316', // Changed from blue to orange
+    borderColor: '#f97316', // Changed from blue to orange
   },
   settingHint: {
     fontSize: 12,
