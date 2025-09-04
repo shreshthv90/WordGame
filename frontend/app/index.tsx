@@ -860,25 +860,25 @@ const styles = StyleSheet.create({
   settingsContainer: {
     backgroundColor: 'rgba(59, 130, 246, 0.1)',
     marginHorizontal: 16,
-    marginTop: 24,
+    marginTop: 16, // Reduced from 24
     borderRadius: 16,
     padding: 16,
     borderWidth: 2,
     borderColor: '#dbeafe',
   },
   settingGroup: {
-    marginBottom: 16,
+    marginBottom: 12, // Reduced from 16
   },
   settingLabel: {
     fontSize: 14,
     fontWeight: 'bold',
     color: '#374151',
-    marginBottom: 12,
+    marginBottom: 8, // Reduced from 12
   },
   buttonRow: {
     flexDirection: 'row',
     gap: 8,
-    marginBottom: 12,
+    marginBottom: 8, // Reduced from 12
   },
   settingButton: {
     flex: 1,
