@@ -47,6 +47,8 @@ export default function NikkisWordRushApp() {
   const [successWord, setSuccessWord] = useState('');
   const [showGlobalWordCelebration, setShowGlobalWordCelebration] = useState(false);
   const [globalWordData, setGlobalWordData] = useState({});
+  const [showWinnerCelebration, setShowWinnerCelebration] = useState(false);
+  const [winnerData, setWinnerData] = useState({});
   
   // Game Data
   const [players, setPlayers] = useState([]);
