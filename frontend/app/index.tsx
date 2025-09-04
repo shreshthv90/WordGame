@@ -437,6 +437,10 @@ export default function NikkisWordRushApp() {
     if (currentWord.length === 6) wordScore *= 2;
     else if (currentWord.length === 5) wordScore = Math.floor(wordScore * 1.5);
     
+    // REMOVE USED LETTERS FROM TABLE (key mechanic from your original!)
+    const usedLetterIds = selectedLetters.map(sel => sel.id);
+    setLettersOnTable(prev => prev.filter(letter => !usedLetterIds.includes(letter.id)));
+    
     // Update local state
     setSubmittedWords(prev => [...prev, currentWord]);
     setPlayerScore(prev => prev + wordScore);
@@ -456,7 +460,7 @@ export default function NikkisWordRushApp() {
     setCurrentWord('');
     
     // Add message
-    addMessage(`You scored ${wordScore} points with "${currentWord}"!`);
+    addMessage(`You scored ${wordScore} points with "${currentWord}"! Letters removed from table.`);
     
     // Send to server if connected
     if (wsRef.current && wsRef.current.readyState === WebSocket.OPEN) {
