@@ -770,12 +770,12 @@ const styles = StyleSheet.create({
   // Header
   header: {
     backgroundColor: '#f97316', // Orange gradient
-    paddingVertical: 32,
-    paddingHorizontal: 24,
+    paddingVertical: 20, // Reduced from 32
+    paddingHorizontal: 20, // Reduced from 24
     alignItems: 'center',
     marginHorizontal: 16,
-    marginTop: 16,
-    borderRadius: 24,
+    marginTop: 12, // Reduced from 16
+    borderRadius: 20, // Reduced from 24
     shadowColor: '#000',
     shadowOffset: { width: 0, height: 4 },
     shadowOpacity: 0.3,
@@ -783,13 +783,13 @@ const styles = StyleSheet.create({
     elevation: 10,
   },
   logoContainer: {
-    width: 96,
-    height: 96,
+    width: 64, // Reduced from 96
+    height: 64, // Reduced from 96
     backgroundColor: '#ffffff',
-    borderRadius: 24,
+    borderRadius: 16, // Reduced from 24
     justifyContent: 'center',
     alignItems: 'center',
-    marginBottom: 16,
+    marginBottom: 12, // Reduced from 16
     shadowColor: '#000',
     shadowOffset: { width: 0, height: 2 },
     shadowOpacity: 0.25,
@@ -797,16 +797,16 @@ const styles = StyleSheet.create({
     elevation: 8,
   },
   logo: {
-    width: 80,
-    height: 80,
-    borderRadius: 20,
+    width: 52, // Reduced from 80
+    height: 52, // Reduced from 80
+    borderRadius: 14, // Reduced from 20
   },
   title: {
-    fontSize: 32,
+    fontSize: 24, // Reduced from 32
     fontWeight: 'bold',
     color: '#ffffff',
     textAlign: 'center',
-    marginBottom: 8,
+    marginBottom: 6, // Reduced from 8
   },
   subtitle: {
     backgroundColor: 'rgba(255, 255, 255, 0.2)',
