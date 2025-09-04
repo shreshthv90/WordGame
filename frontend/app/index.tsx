@@ -1291,6 +1291,27 @@ const styles = StyleSheet.create({
     fontSize: 18,
     fontWeight: 'bold',
   },
+  successContent: {
+    flex: 1,
+    alignItems: 'center',
+  },
+  successPlayerName: {
+    color: '#ffffff',
+    fontSize: 14,
+    fontWeight: 'bold',
+    marginBottom: 2,
+  },
+  successWordText: {
+    color: '#ffffff',
+    fontSize: 18,
+    fontWeight: 'bold',
+    marginBottom: 2,
+  },
+  successPoints: {
+    color: '#ffffff',
+    fontSize: 16,
+    fontWeight: '600',
+  },
   
   // Global Celebration Animation
   globalCelebrationOverlay: {
