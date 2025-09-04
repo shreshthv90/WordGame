@@ -1005,8 +1005,8 @@ const styles = StyleSheet.create({
   loginButton: {
     backgroundColor: '#8b5cf6',
     marginHorizontal: 16,
-    marginTop: 24,
-    paddingVertical: 16,
+    marginTop: 16, // Reduced from 24
+    paddingVertical: 14, // Reduced from 16
     borderRadius: 16,
     alignItems: 'center',
     shadowColor: '#000',
@@ -1017,7 +1017,7 @@ const styles = StyleSheet.create({
   },
   loginButtonText: {
     color: '#ffffff',
-    fontSize: 18,
+    fontSize: 16, // Reduced from 18
     fontWeight: 'bold',
   },
   
@@ -1025,8 +1025,8 @@ const styles = StyleSheet.create({
   primaryButton: {
     backgroundColor: '#f97316',
     marginHorizontal: 16,
-    marginTop: 24,
-    paddingVertical: 16,
+    marginTop: 16, // Reduced from 24
+    paddingVertical: 14, // Reduced from 16
     borderRadius: 16,
     alignItems: 'center',
     shadowColor: '#000',
@@ -1037,7 +1037,7 @@ const styles = StyleSheet.create({
   },
   primaryButtonText: {
     color: '#ffffff',
-    fontSize: 18,
+    fontSize: 16, // Reduced from 18
     fontWeight: 'bold',
   },
   buttonDisabled: {
