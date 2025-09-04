@@ -1051,7 +1051,7 @@ const styles = StyleSheet.create({
     flexDirection: 'row',
     alignItems: 'center',
     marginHorizontal: 16,
-    marginTop: 24,
+    marginTop: 16, // Reduced from 24
   },
   separatorLine: {
     flex: 1,
@@ -1071,8 +1071,8 @@ const styles = StyleSheet.create({
   // Join Section
   joinSection: {
     marginHorizontal: 16,
-    marginTop: 24,
-    gap: 12,
+    marginTop: 16, // Reduced from 24
+    gap: 10, // Reduced from 12
   },
   roomCodeInput: {
     backgroundColor: 'rgba(59, 130, 246, 0.1)',
