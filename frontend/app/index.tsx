@@ -898,7 +898,16 @@ export default function NikkisWordRushApp() {
             <TouchableOpacity 
               style={styles.readyButton}
               onPress={() => {
-                // Mark ready logic
+                // Mark current player as ready
+                setPlayers(prev => prev.map(p => 
+                  p.name === playerName 
+                    ? { ...p, ready: true }
+                    : p
+                ));
+                
+                addMessage('You are ready! Waiting for game to start...');
+                
+                // Send to server if connected
                 if (wsRef.current && wsRef.current.readyState === WebSocket.OPEN) {
                   wsRef.current.send(JSON.stringify({
                     type: 'player_ready',
