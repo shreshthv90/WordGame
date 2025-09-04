@@ -1267,16 +1267,18 @@ const styles = StyleSheet.create({
   },
   successCard: {
     backgroundColor: '#10b981', // Green gradient
-    borderRadius: 16,
-    padding: 16,
+    borderRadius: 12, // Smaller border radius
+    padding: 12, // Smaller padding
     flexDirection: 'row',
     alignItems: 'center',
-    gap: 12,
+    gap: 8, // Smaller gap
     shadowColor: '#000',
-    shadowOffset: { width: 0, height: 4 },
-    shadowOpacity: 0.3,
-    shadowRadius: 8,
-    elevation: 10,
+    shadowOffset: { width: 0, height: 2 },
+    shadowOpacity: 0.25,
+    shadowRadius: 4,
+    elevation: 6,
+    minWidth: 160, // Smaller fixed width
+    maxWidth: 220,
   },
   successLogo: {
     width: 48,
