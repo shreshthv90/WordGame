@@ -910,30 +910,60 @@ export default function NikkisWordRushApp() {
             <TouchableOpacity 
               style={styles.startGameButton}
               onPress={() => {
-                // Start game with mock data
+                // Start game with correct mechanics
                 setGameStarted(true);
                 setGameState('playing');
                 setTimeRemaining(gameTimerMinutes * 60);
                 
-                // Generate mock letters (like your original game)
-                const vowels = 'AEIOU';
-                const consonants = 'BCDFGHJKLMNPQRSTVWXYZ';
-                const mockLetters = [
-                  ...vowels.split('').sort(() => 0.5 - Math.random()).slice(0, 3),
-                  ...consonants.split('').sort(() => 0.5 - Math.random()).slice(0, 6)
-                ].sort(() => 0.5 - Math.random());
-                
-                setLettersOnTable(mockLetters);
+                // Initialize empty letters table - letters will appear every 2 seconds
+                setLettersOnTable([]);
                 setPlayerScore(0);
                 setSubmittedWords([]);
                 
-                // Update player scores for testing (only current player)
+                // Start letter generation timer (every 2 seconds)
+                const letterTimer = setInterval(() => {
+                  setLettersOnTable(prev => {
+                    if (prev.length >= 20) { // Max 4 rows x 5 letters = 20 letters
+                      return prev;
+                    }
+                    
+                    const vowels = 'AEIOU';
+                    const consonants = 'BCDFGHJKLMNPQRSTVWXYZ';
+                    const allLetters = vowels + consonants;
+                    const randomLetter = allLetters[Math.floor(Math.random() * allLetters.length)];
+                    
+                    const newLetter = {
+                      id: `letter-${Date.now()}-${Math.random()}`,
+                      letter: randomLetter,
+                      timestamp: Date.now()
+                    };
+                    
+                    addMessage(`New letter appeared: ${randomLetter}`);
+                    return [...prev, newLetter];
+                  });
+                }, 2200); // Every 2.2 seconds like original
+                
+                // Start countdown timer
+                const gameTimer = setInterval(() => {
+                  setTimeRemaining(prev => {
+                    if (prev <= 1) {
+                      clearInterval(gameTimer);
+                      clearInterval(letterTimer);
+                      setGameStarted(false);
+                      addMessage('Time is up! Game ended.');
+                      return 0;
+                    }
+                    return prev - 1;
+                  });
+                }, 1000);
+                
+                // Update player scores
                 setPlayers(prev => prev.map(p => ({
                   ...p,
                   score: 0
                 })));
                 
-                addMessage('Battle started! Find words using the letters!');
+                addMessage('Battle started! Letters will appear every 2.2 seconds.');
                 
                 if (wsRef.current && wsRef.current.readyState === WebSocket.OPEN) {
                   wsRef.current.send(JSON.stringify({
