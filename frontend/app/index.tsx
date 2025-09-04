@@ -905,8 +905,8 @@ export default function NikkisWordRushApp() {
             </TouchableOpacity>
           )}
           
-          {/* Start Game Button (for room creator) */}
-          {players.find(p => p.name === playerName)?.ready && players.every(p => p.ready) && players.length >= 2 && (
+          {/* Start Game Button (for room creator when ready) */}
+          {players.find(p => p.name === playerName)?.ready && (
             <TouchableOpacity 
               style={styles.startGameButton}
               onPress={() => {
@@ -927,10 +927,10 @@ export default function NikkisWordRushApp() {
                 setPlayerScore(0);
                 setSubmittedWords([]);
                 
-                // Update player scores for testing
+                // Update player scores for testing (only current player)
                 setPlayers(prev => prev.map(p => ({
                   ...p,
-                  score: p.name === playerName ? 0 : Math.floor(Math.random() * 50)
+                  score: 0
                 })));
                 
                 addMessage('Battle started! Find words using the letters!');
