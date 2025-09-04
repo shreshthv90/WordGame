@@ -454,7 +454,7 @@ export default function NikkisWordRushApp() {
     ));
     
     // Trigger success animation
-    triggerSuccessAnimation(currentWord);
+    triggerSuccessAnimation(currentWord, playerName, wordScore);
     
     // Clear selection
     setSelectedLetters([]);
