@@ -932,110 +932,57 @@ const styles = StyleSheet.create({
     borderRadius: 12,
   },
   
-  // User Section
-  userSection: {
-    backgroundColor: 'rgba(147, 51, 234, 0.1)',
+  // Battle Section (Single Row)
+  battleSection: {
+    flexDirection: 'row',
     marginHorizontal: 16,
-    marginTop: 16, // Reduced from 24
-    borderRadius: 16,
-    padding: 16,
-    borderWidth: 2,
-    borderColor: '#e9d5ff',
-    flexDirection: 'row',
-    alignItems: 'center',
-    justifyContent: 'space-between',
-  },
-  userInfo: {
-    flexDirection: 'row',
-    alignItems: 'center',
+    marginTop: 16,
     gap: 12,
   },
-  userAvatar: {
-    width: 40,
-    height: 40,
-    backgroundColor: '#8b5cf6',
-    borderRadius: 20,
-    justifyContent: 'center',
+  battleButton: {
+    flex: 1,
+    backgroundColor: '#f97316',
+    paddingVertical: 14,
+    borderRadius: 16,
     alignItems: 'center',
     shadowColor: '#000',
-    shadowOffset: { width: 0, height: 2 },
-    shadowOpacity: 0.25,
-    shadowRadius: 4,
-    elevation: 6,
+    shadowOffset: { width: 0, height: 4 },
+    shadowOpacity: 0.3,
+    shadowRadius: 8,
+    elevation: 10,
   },
-  avatarImage: {
-    width: 36,
-    height: 36,
-    borderRadius: 18,
-  },
-  avatarEmoji: {
-    fontSize: 12,
+  battleButtonText: {
     color: '#ffffff',
+    fontSize: 16,
+    fontWeight: 'bold',
   },
-  userName: {
+  joinBattleContainer: {
+    flex: 1,
+    gap: 6,
+  },
+  battleCodeInput: {
+    backgroundColor: 'rgba(59, 130, 246, 0.1)',
+    borderWidth: 2,
+    borderColor: '#dbeafe',
+    borderRadius: 12,
+    paddingHorizontal: 12,
+    paddingVertical: 10,
     fontSize: 14,
     fontWeight: 'bold',
     color: '#1f2937',
+    textAlign: 'center',
   },
-  userElo: {
-    fontSize: 12,
-    color: '#8b5cf6',
-    fontWeight: '600',
-  },
-  profileButton: {
-    backgroundColor: '#8b5cf6',
-    paddingHorizontal: 16,
+  joinBattleButton: {
+    backgroundColor: 'transparent',
+    borderWidth: 2,
+    borderColor: '#3b82f6',
     paddingVertical: 8,
     borderRadius: 12,
-    shadowColor: '#000',
-    shadowOffset: { width: 0, height: 2 },
-    shadowOpacity: 0.25,
-    shadowRadius: 4,
-    elevation: 6,
+    alignItems: 'center',
   },
-  profileButtonText: {
-    color: '#ffffff',
+  joinBattleText: {
+    color: '#3b82f6',
     fontSize: 14,
-    fontWeight: 'bold',
-  },
-  
-  // Login Button
-  loginButton: {
-    backgroundColor: '#8b5cf6',
-    marginHorizontal: 16,
-    marginTop: 16, // Reduced from 24
-    paddingVertical: 14, // Reduced from 16
-    borderRadius: 16,
-    alignItems: 'center',
-    shadowColor: '#000',
-    shadowOffset: { width: 0, height: 4 },
-    shadowOpacity: 0.3,
-    shadowRadius: 8,
-    elevation: 10,
-  },
-  loginButtonText: {
-    color: '#ffffff',
-    fontSize: 16, // Reduced from 18
-    fontWeight: 'bold',
-  },
-  
-  // Primary Button
-  primaryButton: {
-    backgroundColor: '#f97316',
-    marginHorizontal: 16,
-    marginTop: 16, // Reduced from 24
-    paddingVertical: 14, // Reduced from 16
-    borderRadius: 16,
-    alignItems: 'center',
-    shadowColor: '#000',
-    shadowOffset: { width: 0, height: 4 },
-    shadowOpacity: 0.3,
-    shadowRadius: 8,
-    elevation: 10,
-  },
-  primaryButtonText: {
-    color: '#ffffff',
-    fontSize: 16, // Reduced from 18
     fontWeight: 'bold',
   },
   buttonDisabled: {
