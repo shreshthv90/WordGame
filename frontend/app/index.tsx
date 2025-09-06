@@ -374,7 +374,21 @@ export default function NikkisWordRushApp() {
   const joinRoom = () => {
     if (roomCode && playerName) {
       setGameState('lobby');
+      
+      // Add current player to a room that already exists
+      setPlayers([
+        {
+          id: `player-${Date.now()}-${Math.random()}`, // Unique ID to prevent key conflicts
+          name: playerName,
+          picture: null,
+          elo_rating: 1200,
+          ready: false
+        }
+      ]);
+      setConnectionStatus('connected');
+      
       connectWebSocket(roomCode);
+      addMessage(`Joined room ${roomCode}! Waiting for other players...`);
     }
   };
 
