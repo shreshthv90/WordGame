@@ -847,7 +847,7 @@ export default function NikkisWordRushApp() {
           
           <ScrollView style={styles.playersList} showsVerticalScrollIndicator={false}>
             {players.map((player, index) => (
-              <View key={player.id || index} style={styles.playerItem}>
+              <View key={`player-${player.id || player.name || index}-${index}`} style={styles.playerItem}>
                 <View style={styles.playerLeft}>
                   <View style={styles.playerAvatar}>
                     {player.picture ? (
@@ -887,8 +887,8 @@ export default function NikkisWordRushApp() {
             ))}
             
             {/* Empty slots */}
-            {Array.from({ length: 8 - players.length }).map((_, index) => (
-              <View key={`empty-${index}`} style={styles.emptySlot}>
+            {Array.from({ length: Math.max(0, 8 - players.length) }).map((_, index) => (
+              <View key={`empty-slot-${index}-${players.length}`} style={styles.emptySlot}>
                 <View style={styles.emptySlotDots}>
                   <View style={styles.emptyDot} />
                   <View style={styles.emptyDot} />
